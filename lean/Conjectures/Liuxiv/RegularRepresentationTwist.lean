@@ -11,7 +11,7 @@ universe u v w
 
 variable {k : Type u} [Field k] {Z : Type v} [Group Z]
 
-/-- Left regular action on functions `Z → k`: `(z • f)(x) = f (z⁻¹ * x)`. -/
+/-- Left regular action on functions `Z → k`: `(z • f)(x) = f (z⁻¹ * x)`. (liuxiv:2612.0205v1, §14 Theorem 14.10, pp. 517–519.) -/
 noncomputable def regularEnd (z : Z) : Module.End k (Z → k) where
   toFun f x := f (z⁻¹ * x)
   map_add' f g := by ext x; simp
