@@ -1,11 +1,7 @@
-module
-
-public import Mathlib.Data.Fintype.Basic
-public import Mathlib.LinearAlgebra.Trace
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.Tactic
-
-@[expose] public section
+import Mathlib.Data.Fintype.Basic
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.Tactic
 
 open scoped BigOperators
 
@@ -108,11 +104,10 @@ theorem diagToTriv_symm_equivariant (r : Z →* Module.End k V) (z : Z) (g : Z �
   congr 1
   group
 
-def fixedSubspace (r : Z →* Module.End k V) : Submodule k V where
-  carrier := {v | ∀ z : Z, r z v = v}
-  zero_mem' := by intro z; simp
-  add_mem' := by intro a b ha hb z; simp [map_add, ha z, hb z]
-  smul_mem' := by intro c a ha z; simp [ha z]
+def fixedSubspace (r : Z →* Module.End k V) : Submodule k V :=
+  { carrier := {v | ∀ z : Z, r z v = v},
+    zero_mem' := (by intro z; simp), add_mem' := (by intro a b ha hb z; simp [map_add, ha z, hb z]),
+    smul_mem' := by intro c a ha z; simp [ha z] }
 
 @[simp] theorem mem_fixedSubspace (r : Z →* Module.End k V) (v : V) :
     v ∈ fixedSubspace r ↔ ∀ z : Z, r z v = v := Iff.rfl
